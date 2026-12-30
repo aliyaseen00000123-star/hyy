@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Smart Hub</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #10172a;
+    color: whi
+header {
+    background: #172554;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    color: #38bdf8;
+    font-size: 32px;
+}
+
+header p {
+    margin-top: 8px;
+    color: #cbd5e1;
+}
+
+nav {
+    background: #0f172a;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    border: 1px solid #334155;
+}
+
+h2 {
+    color: #38bdf8;
+    margin-bottom: 18px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 7px;
+    background: #e2e8f0;
+    font-size: 15px;
+}
+
+button {
+    background: #0284c7;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+#chatBox {
+    height: 230px;
+    overflow-y: auto;
+    background: #0f172a;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.message {
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    background: #334155;
+}
+
+.result {
+    margin-top: 18px;
+    padding: 15px;
+    background: #0f172a;
+    border-radius: 10px;
+    line-height: 2;
+}
+
+.share a {
+    display: inline-block;
+    background: #0284c7;
+    color: white;
+    padding: 12px;
+    border-radius: 7px;
+    text-decoration: none;
+    margin: 5px;
+}
+
+footer {
+    text-align: center;
+    background: #172554;
+    padding: 20px;
+    color: #cbd5e1;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>ALI SMART HUB</h1>
+    <p>Smart Chatbot & Student Marksheet System</p>
+    <p>Created By: Ali Yaseen</p>
+</header>
+
+<nav>
+    <a href="#chat">Chatbot</a>
+    <a href="#marksheet">Marksheet</a>
+    <a href="#share">Share</a>
+</nav>
+
+<div class="container">
+
+<!-- CHATBOT -->
+
+<section class="card" id="chat">
+    <h2>🤖 AI Chatbot Assistant</h2>
+
+    <div id="chatBox">
+        <div class="message">
+            Bot: Hello! Welcome to Ali Smart Hub.
+            Ask me about marksheet, study or help!
+        </div>
+    </div>
+
+    <input type="text" id="userInput"
+    placeholder="Type your message here..."
+    onkeydown="if(event.key==='Enter') sendMessage()">
+
+    <button onclick="sendMessage()">Send Message</button>
+</section>
+
+<!-- MARKSHEET -->
+
+<section class="card" id="marksheet">
+    <h2>📚 Student Marksheet Calculator</h2>
+
+    <input type="text" id="studentName"
+    placeholder="Enter Student Name">
+
+    <input type="text" id="rollNo"
+    placeholder="Enter Roll Number">
+
+    <input type="number" id="english"
+    placeholder="English Marks (out of 100)">
+
+    <input type="number" id="math"
+    placeholder="Math Marks (out of 100)">
+
+    <input type="number" id="computer"
+    placeholder="Computer Marks (out of 100)">
+
+    <input type="number" id="science"
+    placeholder="Science Marks (out of 100)">
+
+    <input type="number" id="urdu"
+    placeholder="Urdu Marks (out of 100)">
+
+    <button onclick="calculateMarks()">Calculate Result</button>
+
+    <div class="result" id="result">
+        Your marksheet will appear here.
+    </div>
+</section>
+
+<!-- SOCIAL MEDIA -->
+
+<section class="card" id="share">
+    <h2>🌐 Share My Website</h2>
+    <p>Share Ali Smart Hub with your friends and classmates!</p>
+
+    <div class="share">
+        <a href="https://wa.me/?text=Check%20out%20Ali%20Smart%20Hub!"
+        target="_blank">WhatsApp</a>
+
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https://example.com"
+        target="_blank">Facebook</a>
+
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://example.com"
+        target="_blank">LinkedIn</a>
+
+        <a href="https://twitter.com/intent/tweet?text=Check%20out%20Ali%20Smart%20Hub!"
+        target="_blank">Twitter / X</a>
+
+        <button onclick="shareWebsite()">Share Website</button>
+    </div>
+</section>
+
+</div>
+
+<footer>
+    <p>© 2026 ALI SMART HUB | Created by Ali Yaseen</p>
+    <p>Learn Smart • Work Smart • Grow Smart</p>
+</footer>
+
+<script>
+
+// CHATBOT FUNCTION
+
+function sendMessage() {
+    let input = document.getElementById("userInput");
+    let message = input.value.trim();
+    let chatBox = document.getElementById("chatBox");
+
+    if (message === "") return;
+
+    chatBox.innerHTML +=
+    `<div class="message">You: ${escapeHTML(message)}</div>`;
+
+    let reply = "Sorry, I don't understand. Try asking about marksheet, study or hello.";
+
+    let msg = message.toLowerCase();
+
+    if (msg.includes("hello") || msg.includes("hi")) {
+        reply = "Hello! Welcome to Ali Smart Hub. How can I help you?";
+    }
+    else if (msg.includes("name")) {
+        reply = "My name is Ali Smart Bot. I am your study assistant!";
+    }
+    else if (msg.includes("marksheet") || msg.includes("marks")) {
+        reply = "Go to the Marksheet Calculator and enter your five subject marks.";
+    }
+    else if (msg.includes("study")) {
+        reply = "Keep learning every day. Practice makes progress!";
+    }
+    else if (msg.includes("thank")) {
+        reply = "You are welcome! Have a great day.";
+    }
+    else if (msg.includes("help")) {
+        reply = "I can help you with marksheet information and study questions.";
+    }
+
+    chatBox.innerHTML +=
+    `<div class="message">Bot: ${reply}</div>`;
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+    input.value = "";
+}
+
+function escapeHTML(text) {
+    return text.replace(/[&<>"']/g, function(c) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[c];
+    });
+}
+
+// MARKSHEET CALCULATOR
+
+function calculateMarks() {
+
+    let name = document.getElementById("studentName").value.trim();
+    let roll = document.getElementById("rollNo").value.trim();
+
+    let subjects = ["english", "math", "computer", "science", "urdu"];
+    let marks = [];
+
+    for (let subject of subjects) {
+        let value = document.getElementById(subject).value;
+
+        if (value === "" || Number(value) < 0 || Number(value) > 100) {
+            alert("Please enter marks between 0 and 100 in all subjects.");
+            return;
+        }
+
+        marks.push(Number(value));
+    }
+
+    if (name === "" || roll === "") {
+        alert("Please enter student name and roll number.");
+        return;
+    }
+
+    let total = marks.reduce((a, b) => a + b, 0);
+    let percentage = (total / 500) * 100;
+
+    let grade;
+    let status;
+
+    if (percentage >= 80) {
+        grade = "A+";
+        status = "Pass";
+    }
+    else if (percentage >= 70) {
+        grade = "A";
+        status = "Pass";
+    }
+    else if (percentage >= 60) {
+        grade = "B";
+        status = "Pass";
+    }
+    else if (percentage >= 50) {
+        grade = "C";
+        status = "Pass";
+    }
+    else if (percentage >= 40) {
+        grade = "D";
+        status = "Pass";
+    }
+    else {
+        grade = "F";
+        status = "Fail";
+    }
+
+    document.getElementById("result").innerHTML = `
+        <h3>🎓 STUDENT RESULT</h3>
+        <p><b>Student Name:</b> ${escapeHTML(name)}</p>
+        <p><b>Roll Number:</b> ${escapeHTML(roll)}</p>
+        <p><b>Total Marks:</b> ${total} / 500</p>
+        <p><b>Percentage:</b> ${percentage.toFixed(2)}%</p>
+        <p><b>Grade:</b> ${grade}</p>
+        <p><b>Result:</b> ${status}</p>
+        <button onclick="window.print()">Print Marksheet</button>
+    `;
+}
+
+// SHARE WEBSITE
+
+function shareWebsite() {
+    if (navigator.share) {
+        navigator.share({
+            title: "Ali Smart Hub",
+            text: "Check out my Chatbot and Marksheet website!",
+            url: window.location.href
+        });
+    } else {
+        alert("Copy your website URL from the browser and share it!");
+    }
+}
+
+</script>
+
+</body>
+</html>
